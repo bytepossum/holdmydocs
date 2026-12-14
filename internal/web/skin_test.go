@@ -289,21 +289,73 @@ func TestSkinPickerInputsAreContained(t *testing.T) {
 	}
 }
 
-// TestNoRawHexInWidgetCSS ensures widget styles use palette variables.
-func TestNoRawHexInWidgetCSS(t *testing.T) {
+// styleBlock returns the slice of the embedded stylesheet between two
+// comment markers, failing the test when either marker has moved.
+func styleBlock(t *testing.T, startMarker, endMarker string) string {
+	t.Helper()
 	css, err := webFS.ReadFile("web/static/style.css")
 	if err != nil {
 		t.Fatalf("reading embedded style.css: %v", err)
 	}
 	body := string(css)
-	start := strings.Index(body, "/* Calendar widget")
-	end := strings.Index(body, "/* History page checkboxes")
+	start := strings.Index(body, startMarker)
+	end := strings.Index(body, endMarker)
 	if start == -1 || end == -1 || end <= start {
-		t.Fatal("could not find the new widget CSS block in style.css (markers moved?)")
+		t.Fatalf("could not find the %s block in style.css (markers moved?)", startMarker)
 	}
-	block := body[start:end]
+	return body[start:end]
+}
+
+// TestNoRawHexInWidgetCSS ensures widget styles use palette variables.
+func TestNoRawHexInWidgetCSS(t *testing.T) {
+	block := styleBlock(t, "/* Calendar widget", "/* History page checkboxes")
 	if m := regexp.MustCompile(`#[0-9a-fA-F]{3,8}\b`).FindString(block); m != "" {
 		t.Errorf("new widget CSS contains a raw hex colour %q; must derive colour from tokens", m)
+	}
+}
+
+// TestEditorSyntaxTokensUsePalette checks the editor's markdown token classes
+// take their colours from the palette rather than CodeMirror's fixed colours.
+func TestEditorSyntaxTokensUsePalette(t *testing.T) {
+	block := styleBlock(t, "/* Editor syntax highlighting", "/* Editor toolbar */")
+	if m := regexp.MustCompile(`#[0-9a-fA-F]{3,8}\b`).FindString(block); m != "" {
+		t.Errorf("editor syntax CSS contains a raw hex colour %q; must derive colour from tokens", m)
+	}
+	for _, class := range []string{".tok-heading", ".tok-emphasis", ".tok-strong", ".tok-link", ".tok-code", ".tok-meta", ".tok-quote", ".tok-labelName"} {
+		if !strings.Contains(block, class) {
+			t.Errorf("editor syntax CSS is missing a %s rule", class)
+		}
+	}
+	// The marker rule must follow the element rules: it only overrides colour,
+	// so it has to win on source order to keep markers muted inside them.
+	if meta := strings.Index(block, ".tok-meta"); meta < strings.Index(block, ".tok-heading") {
+		t.Error("the .tok-meta rule must come after .tok-heading so markers stay muted")
+	}
+	app, err := webFS.ReadFile("web/static/app.js")
+	if err != nil {
+		t.Fatalf("reading embedded app.js: %v", err)
+	}
+	for _, required := range []string{"HMD.HighlightStyle.define(", "HMD.syntaxHighlighting(editorHighlightStyle)", "HMD.tags.monospace"} {
+		if !strings.Contains(string(app), required) {
+			t.Errorf("app.js missing %q", required)
+		}
+	}
+	// app.js builds its highlight style from these three, so a re-vendor of the
+	// bundle that drops them breaks the editor at runtime. Fail here instead.
+	editor, err := webFS.ReadFile("web/static/editor.js")
+	if err != nil {
+		t.Fatalf("reading embedded editor.js: %v", err)
+	}
+	export := string(editor)
+	if at := strings.LastIndex(export, "window.HMD="); at == -1 {
+		t.Fatal("editor.js no longer assigns window.HMD; app.js depends on that export")
+	} else {
+		export = export[at:]
+	}
+	for _, required := range []string{"HighlightStyle:", "tags:", "syntaxHighlighting:"} {
+		if !strings.Contains(export, required) {
+			t.Errorf("editor.js window.HMD export no longer includes %q; app.js needs it", required)
+		}
 	}
 }
 
