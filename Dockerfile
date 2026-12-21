@@ -7,7 +7,12 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -tags timetzdata -trimpath -ldflags="-s -w -X hmd/internal/app.buildVersion=$BUILD_VERSION" -o /hmd ./cmd/hmd \
+# purego (pulled in via hugot's on-device model inference) declares its dlopen
+# symbols with cgo_import_dynamic, so even CGO_ENABLED=0 produces a
+# glibc-dynamic binary, which cannot run on scratch. Link externally and
+# statically instead; this needs the build platform's gcc, so buildx
+# cross-arch builds need a matching cross toolchain.
+RUN CGO_ENABLED=1 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -tags timetzdata -trimpath -ldflags="-s -w -linkmode external -extldflags=-static -X hmd/internal/app.buildVersion=$BUILD_VERSION" -o /hmd ./cmd/hmd \
     && mkdir -m 1777 /scratch-tmp \
     && install -d -m 0700 -o 65532 -g 65532 /data/app /data/repo
 
