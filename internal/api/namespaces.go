@@ -216,17 +216,12 @@ func (a *API) ListNamespaces(ctx context.Context) []NamespaceSummary {
 	summaries := a.namespaceSummaries()
 	filtered := make([]NamespaceSummary, 0, len(summaries))
 	for _, summary := range summaries {
-		if !a.HasScope(ctx, ScopeRead) && !a.HasScope(ctx, ScopeAdmin) {
-			if _, authenticated := Username(ctx); authenticated || !a.Namespaces()[summary.Name].Public {
-				continue
-			}
-		}
-		if !AllowNamespace(ctx, summary.Name) {
+		if !a.CanReadNamespace(ctx, summary.Name) && !a.CanViewNamespaceSettings(ctx, summary.Name) {
 			continue
 		}
 		pages := make([]wiki.BacklinkEntry, 0, len(summary.Pages))
 		for _, page := range summary.Pages {
-			if AllowSlug(ctx, page.Slug) {
+			if a.CanReadSlug(ctx, page.Slug) {
 				pages = append(pages, page)
 			}
 		}
@@ -249,22 +244,24 @@ func (a *API) NamespaceSummary(ctx context.Context, name string) *NamespaceSumma
 
 // NamespaceDetail is a namespace's full settings with its current config hash.
 type NamespaceDetail struct {
-	Name   string
-	Config wiki.NamespaceConfig
-	Hash   string
-	Files  int // files besides the config, all removed by DeleteNamespace
+	Name       string
+	Config     wiki.NamespaceConfig
+	Hash       string
+	Files      int // files besides the config, all removed by DeleteNamespace
+	Policy     auth.NamespacePolicy
+	UserGrants map[string]auth.NamespaceRole
 }
 
-// ReadNamespace reads one namespace's settings and current config hash. The
-// caller must be allowed the namespace; an unknown namespace is not found.
+// ReadNamespace reads one namespace's settings and current config hash. Admins
+// and a personal namespace's owner may read it; an unknown namespace is not found.
 func (a *API) ReadNamespace(ctx context.Context, name string) (*NamespaceDetail, error) {
-	if err := a.RequireScope(ctx, ScopeAdmin); err != nil {
-		return nil, err
-	}
 	if !wiki.ValidNamespaceName(name) {
 		return nil, InvalidInput("invalid namespace", nil)
 	}
-	if !AllowNamespace(ctx, name) {
+	if !a.CanManageNamespace(ctx, name) {
+		if err := a.RequireScope(ctx, ScopeAdmin); err != nil {
+			return nil, err
+		}
 		return nil, Forbidden("namespace access denied")
 	}
 	cfg, ok := a.Namespaces()[name]
@@ -279,7 +276,14 @@ func (a *API) ReadNamespace(ctx context.Context, name string) (*NamespaceDetail,
 	if err != nil {
 		return nil, Unavailable("reading namespace", err)
 	}
-	return &NamespaceDetail{Name: name, Config: cfg, Hash: hash, Files: files}, nil
+	detail := &NamespaceDetail{Name: name, Config: cfg, Hash: hash, Files: files}
+	if a.auth != nil {
+		detail.Policy = a.auth.NamespacePolicy(name)
+		if a.HasScope(ctx, auth.ScopeAdmin) || a.CanViewSettings(ctx) {
+			detail.UserGrants = a.auth.NamespaceUserGrants(name)
+		}
+	}
+	return detail, nil
 }
 
 // SaveNamespaceInput is a full namespace configuration replacement. The
@@ -287,8 +291,8 @@ func (a *API) ReadNamespace(ctx context.Context, name string) (*NamespaceDetail,
 // shared. An empty BaseHash creates; a set BaseHash replaces the revision it
 // names. SeedTemplate asks the operation to create the namespace's new-page
 // template page when none exists; it never overwrites an existing template.
-// Adapters decide when seeding applies (browser creation or enabling new
-// pages), so the operation itself has no browser-specific defaults.
+// Policy and UserGrants are administrator-only signed-in access controls stored
+// in AppDir rather than Git.
 type SaveNamespaceInput struct {
 	Name         string
 	Config       wiki.NamespaceConfig
@@ -296,6 +300,12 @@ type SaveNamespaceInput struct {
 	BaseHash     string
 	SeedTemplate bool
 	TemplateName string
+	Policy       *auth.NamespacePolicy
+	UserGrants   map[string]auth.NamespaceRole
+}
+
+func hasAdminExportSettings(c wiki.ExportConfig) bool {
+	return strings.TrimSpace(c.BaseURL) != "" || len(c.RobotsAllow) > 0 || len(c.Links) > 0
 }
 
 // SaveNamespace normalises and persists a namespace configuration with a
@@ -306,11 +316,71 @@ func (a *API) SaveNamespace(ctx context.Context, in SaveNamespaceInput) (*Namesp
 	if !wiki.ValidNamespaceName(in.Name) {
 		return nil, InvalidInput("invalid namespace", nil)
 	}
-	if err := a.RequireScope(ctx, auth.ScopeAdmin); err != nil {
-		return nil, err
-	}
-	if !AllowNamespace(ctx, in.Name) {
-		return nil, Forbidden("namespace access denied")
+	isAdmin := a.HasScope(ctx, auth.ScopeAdmin)
+	_, exists := a.Namespaces()[in.Name]
+	creatingPersonal := false
+	username, authed := Username(ctx)
+
+	if isAdmin {
+		if !AllowNamespace(ctx, in.Name) {
+			return nil, Forbidden("namespace access denied")
+		}
+	} else {
+		if !authed {
+			return nil, Unauthenticated("authentication required")
+		}
+		if a.readOnly() {
+			return nil, Forbidden("instance is read-only")
+		}
+		if _, isBearer := auth.TokenPrincipalFromContext(ctx); isBearer {
+			return nil, Forbidden("insufficient scope")
+		}
+		if !exists {
+			if !a.CanCreateNamespace(ctx) {
+				return nil, Forbidden("insufficient scope")
+			}
+			if a.auth != nil && a.auth.UserOwnedNamespaceCount(username) >= auth.MaxPersonalNamespacesPerUser {
+				return nil, InvalidInput(auth.ErrPersonalNamespaceLimit.Error(), auth.ErrPersonalNamespaceLimit)
+			}
+			creatingPersonal = true
+		} else if !a.CanManageNamespace(ctx, in.Name) {
+			return nil, Forbidden("insufficient scope")
+		}
+		current := a.Namespaces()[in.Name]
+		if in.Config.Public && !current.Public {
+			return nil, Forbidden("only administrators can make a namespace public")
+		}
+		if hasAdminExportSettings(in.Config.Export) {
+			return nil, Forbidden("only administrators can configure static export")
+		}
+		// Publishing settings belong to administrators: keep what they set.
+		in.Config.Public = current.Public
+		in.Config.Title = current.Title
+		in.Config.Skin = current.Skin
+		in.Config.Palette = current.Palette
+		in.Config.Image = current.Image
+		in.Config.Export = current.Export
+		in.UserGrants = nil
+		// An owner may only choose private or read access for all signed-in users.
+		if in.Policy != nil {
+			policy := auth.NamespacePolicy{Access: in.Policy.Access}
+			if in.Policy.Access == auth.NamespaceAccessAllUsers {
+				var stored auth.NamespacePolicy
+				if a.auth != nil {
+					stored = a.auth.NamespacePolicy(in.Name)
+				}
+				// Keep write access an administrator has already given everyone.
+				switch {
+				case exists && stored.Access == auth.NamespaceAccessAllUsers && stored.Role == auth.NamespaceRoleWrite:
+					policy.Role = stored.Role
+				case in.Policy.Role == auth.NamespaceRoleWrite:
+					return nil, Forbidden("only administrators can let all signed-in users write")
+				default:
+					policy.Role = auth.NamespaceRoleRead
+				}
+			}
+			in.Policy = &policy
+		}
 	}
 	if in.SeedTemplate && !wiki.ValidPageSegment(in.TemplateName) {
 		return nil, InvalidInput(fmt.Sprintf("%q is not a valid template page name", in.TemplateName), nil)
@@ -332,14 +402,57 @@ func (a *API) SaveNamespace(ctx context.Context, in SaveNamespaceInput) (*Namesp
 	if err != nil {
 		return nil, Unavailable("saving namespace config", err)
 	}
+	if !exists {
+		if err := a.clearNamespaceAccess(in.Name); err != nil {
+			return nil, err
+		}
+	}
 	if in.SeedTemplate {
 		if err := a.seedNewPageTemplate(in.Name, in.TemplateName, name, email); err != nil {
 			slog.Warn("seeding namespace template page", "namespace", in.Name, "err", err)
 		}
 	}
+	if a.auth != nil {
+		if creatingPersonal {
+			if err := a.auth.RegisterPersonalNamespace(username, in.Name); err != nil {
+				slog.Error("registering personal namespace policy", "namespace", in.Name, "owner", username, "err", err)
+				return nil, Unavailable("saving namespace permissions", err)
+			}
+		}
+		if in.Policy != nil || in.UserGrants != nil {
+			policy := a.auth.NamespacePolicy(in.Name)
+			if in.Policy != nil {
+				policy.Access = in.Policy.Access
+				policy.Role = in.Policy.Role
+			}
+			if err := a.auth.SetNamespacePolicy(in.Name, policy, in.UserGrants); err != nil {
+				return nil, InvalidInput(err.Error(), err)
+			}
+		}
+	}
 	a.refreshNamespaces()
 	slog.Info("namespace configured", "namespace", in.Name, "by", name)
-	return &NamespaceDetail{Name: in.Name, Config: cfg, Hash: hash}, nil
+	detail := &NamespaceDetail{Name: in.Name, Config: cfg, Hash: hash}
+	if a.auth != nil {
+		detail.Policy = a.auth.NamespacePolicy(in.Name)
+		if isAdmin {
+			detail.UserGrants = a.auth.NamespaceUserGrants(in.Name)
+		}
+	}
+	return detail, nil
+}
+
+// clearNamespaceAccess drops any policy and grants stored under a new
+// namespace's name. They outlive a namespace removed through Git, and must not
+// apply to an unrelated one that reuses the name.
+func (a *API) clearNamespaceAccess(name string) error {
+	if a.auth == nil {
+		return nil
+	}
+	if err := a.auth.DeleteNamespacePolicy(name); err != nil {
+		return Unavailable("clearing old namespace permissions", err)
+	}
+	return nil
 }
 
 // seedNewPageTemplate creates a namespace's new-page template page when none
@@ -367,10 +480,10 @@ func (a *API) ResetNamespace(ctx context.Context, name string) error {
 	if !wiki.ValidNamespaceName(name) {
 		return InvalidInput("invalid namespace", nil)
 	}
-	if err := a.RequireScope(ctx, auth.ScopeAdmin); err != nil {
-		return err
-	}
-	if !AllowNamespace(ctx, name) {
+	if !a.CanManageNamespace(ctx, name) {
+		if err := a.RequireScope(ctx, auth.ScopeAdmin); err != nil {
+			return err
+		}
 		return Forbidden("namespace access denied")
 	}
 	authorName, authorEmail := a.Author(ctx)
@@ -382,9 +495,9 @@ func (a *API) ResetNamespace(ctx context.Context, name string) error {
 	return nil
 }
 
-// DeleteNamespace removes a configured namespace and every file beneath it,
-// then prunes the derived index and refreshes the registry.
-func (a *API) DeleteNamespace(ctx context.Context, name string) error {
+// AdoptNamespace removes a personal namespace's owner, leaving administrators in
+// control of its settings. The former owner keeps their access to its pages.
+func (a *API) AdoptNamespace(ctx context.Context, name string) error {
 	if !wiki.ValidNamespaceName(name) {
 		return InvalidInput("invalid namespace", nil)
 	}
@@ -394,9 +507,37 @@ func (a *API) DeleteNamespace(ctx context.Context, name string) error {
 	if !AllowNamespace(ctx, name) {
 		return Forbidden("namespace access denied")
 	}
+	if a.auth == nil || a.auth.NamespacePolicy(name).Owner == "" {
+		return InvalidInput("namespace has no owner", nil)
+	}
+	if err := a.auth.ClearNamespaceOwner(name); err != nil {
+		return Unavailable("saving namespace permissions", err)
+	}
+	by, _ := a.Author(ctx)
+	slog.Info("namespace adopted", "namespace", name, "by", by)
+	return nil
+}
+
+// DeleteNamespace removes a configured namespace and every file beneath it,
+// then prunes the derived index and refreshes the registry.
+func (a *API) DeleteNamespace(ctx context.Context, name string) error {
+	if !wiki.ValidNamespaceName(name) {
+		return InvalidInput("invalid namespace", nil)
+	}
+	if !a.CanManageNamespace(ctx, name) {
+		if err := a.RequireScope(ctx, auth.ScopeAdmin); err != nil {
+			return err
+		}
+		return Forbidden("namespace access denied")
+	}
 	authorName, authorEmail := a.Author(ctx)
 	if err := a.store.DeleteNamespace(name, "Delete namespace "+name, authorName, authorEmail); err != nil {
 		return InvalidInput(err.Error(), err)
+	}
+	if a.auth != nil {
+		if err := a.auth.DeleteNamespacePolicy(name); err != nil {
+			slog.Warn("deleting namespace policy", "namespace", name, "err", err)
+		}
 	}
 	if a.index != nil {
 		for slug := range a.index.Titles() {
