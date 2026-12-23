@@ -2632,7 +2632,7 @@ body main > .ui-notice--banner[data-stack]:not([data-stack="0"]) {
 	border-top: none;
 }
 
-	.settings-zone-title {
+.settings-zone-title {
 	font-size: 15px;
 	font-weight: 700;
 	color: var(--fg-strong);
@@ -2745,7 +2745,7 @@ body.no-sidebar { --settings-pad: 20px; }
 	border-bottom: var(--border-w) solid var(--chrome-border);
 }
 
-	.settings-tab {
+.settings-tab {
 	background: none;
 	border: none;
 	color: var(--fg-muted);
@@ -2774,7 +2774,7 @@ body.no-sidebar { --settings-pad: 20px; }
 	margin-bottom: 1.5rem;
 }
 
-	.settings-section legend {
+.settings-section legend {
 	color: var(--primary);
 	font-weight: 400;
 	padding: 0 0.5rem;

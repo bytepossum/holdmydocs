@@ -18,6 +18,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/go-git/go-git/v5"
+	"github.com/go-git/go-git/v5/plumbing/object"
 	"hmd/internal/api"
 	"hmd/internal/auth"
 	"hmd/internal/config"
@@ -26,9 +28,6 @@ import (
 	"hmd/internal/search"
 	"hmd/internal/store"
 	"hmd/internal/wiki"
-
-	"github.com/go-git/go-git/v5"
-	"github.com/go-git/go-git/v5/plumbing/object"
 )
 
 const testNS = "notes"

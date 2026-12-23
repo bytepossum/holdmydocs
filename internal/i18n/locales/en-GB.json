@@ -90,7 +90,7 @@
   },
   "admin.sync.last_fetch": {
     "description": "Label before the last fetch time in the git sync status line.",
-    "other": "last fetch:"
+    "other": "Last fetch:"
   },
   "admin.sync.last_push": {
     "description": "Label before the last push state in the git sync status line.",
@@ -1619,7 +1619,7 @@
   },
   "login.intro": {
     "description": "Product name shown above the login card. No version: it would tell anonymous visitors what to attack.",
-    "other": "Hold my docs"
+    "other": "hold my docs"
   },
   "login.password_label": {
     "description": "Label for the password field.",
@@ -1888,8 +1888,8 @@
     "other": "allow anonymous access"
   },
   "namespace_edit.quick_create_checkbox": {
-    "description": "Checkbox label enabling Ctrl-J quick-create in this namespace.",
-    "other": "Ctrl-J creates a page here"
+    "description": "Checkbox label enabling Ctrl+J quick-create in this namespace.",
+    "other": "Ctrl+J creates a page here"
   },
   "namespace_edit.quick_create_label": {
     "description": "Label of the quick-create setting row.",
@@ -2660,7 +2660,7 @@
   },
   "starting.intro": {
     "description": "Product name shown above the starting page card. No version: it would tell anonymous visitors what to attack.",
-    "other": "Hold my docs"
+    "other": "hold my docs"
   },
   "starting.reloads": {
     "description": "Second line on the starting page saying the page reloads when ready.",
@@ -3120,7 +3120,7 @@
   },
   "widget.page_meta.history": {
     "description": "Link to the page's history. Count is the number of revisions.",
-    "other": "history({{.Count}})"
+    "other": "History ({{.Count}})"
   },
   "widget.pages.title": {
     "description": "Heading of the sidebar widget listing the pages this browser opened recently, with its palette pins first.",
