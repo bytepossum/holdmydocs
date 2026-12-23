@@ -1,15 +1,15 @@
 {
   "admin.attachments.col_files": {
     "description": "Column header for the file count column in the legacy attachments table.",
-    "other": "files"
+    "other": "Files"
   },
   "admin.attachments.col_namespace": {
     "description": "Column header for the namespace column in the legacy attachments table.",
-    "other": "namespace"
+    "other": "Namespace"
   },
   "admin.attachments.col_what": {
     "description": "Column header for the column describing what will happen to each namespace's legacy attachments.",
-    "other": "what happens"
+    "other": "What happens"
   },
   "admin.attachments.delete_aria": {
     "description": "Accessible label of the delete button for one namespace's old attachments. Namespace is the namespace name.",
@@ -22,7 +22,7 @@
   },
   "admin.attachments.deleted": {
     "description": "Outcome shown for a legacy attachment namespace that no longer exists; followed by a delete button.",
-    "other": "namespace deleted"
+    "other": "Namespace deleted"
   },
   "admin.attachments.move": {
     "description": "Button that moves legacy attachments into each namespace's own folder.",
@@ -30,7 +30,7 @@
   },
   "admin.attachments.moves": {
     "description": "Outcome shown for a legacy attachment namespace whose files will move into the namespace.",
-    "other": "moves into the namespace"
+    "other": "Moves into the namespace"
   },
   "admin.attachments.orphaned_note": {
     "description": "Note shown when legacy attachments belong to a deleted namespace and can only be deleted.",
@@ -498,7 +498,7 @@
   },
   "base.setup.namespace_pattern_title": {
     "description": "Tooltip explaining the allowed namespace name format, shown on the namespace inputs in the setup dialog.",
-    "other": "one directory name, no slashes, not starting with a dot"
+    "other": "One directory name, no slashes, not starting with a dot"
   },
   "base.setup.new_namespace": {
     "description": "Label of the new namespace field in the setup dialog.",
@@ -911,11 +911,11 @@
   },
   "edit.cancel_link": {
     "description": "Link in the editor breadcrumb that returns to the page view without saving.",
-    "other": "cancel"
+    "other": "Cancel"
   },
   "edit.conflict_overwrite": {
     "description": "Button in the conflict banner that overwrites the newer saved page with the user's draft.",
-    "other": "overwrite with mine"
+    "other": "Overwrite with mine"
   },
   "edit.conflict_text": {
     "description": "Message in the danger banner shown when saving hits an edit conflict.",
@@ -927,11 +927,11 @@
   },
   "edit.delete_page": {
     "description": "Button in page details that deletes the current page.",
-    "other": "delete page"
+    "other": "Delete page"
   },
   "edit.hidden_label": {
     "description": "Visible label next to the hidden checkbox in page details.",
-    "other": "hidden"
+    "other": "Hidden"
   },
   "edit.hidden_title": {
     "description": "Tooltip on the hidden checkbox explaining what hiding a page excludes.",
@@ -943,11 +943,11 @@
   },
   "edit.page_details": {
     "description": "Label of the disclosure that reveals the page details (path, hidden, delete).",
-    "other": "page details"
+    "other": "Page details"
   },
   "edit.path_label": {
     "description": "Label of the path (namespace/filename) input in page details.",
-    "other": "path:"
+    "other": "Path:"
   },
   "edit.read_only.heading": {
     "description": "Bold heading of the notice shown in the editor when the server is in read-only mode.",
@@ -963,15 +963,15 @@
   },
   "edit.slug_title": {
     "description": "Tooltip on the path input explaining that changing the namespace moves the page.",
-    "other": "namespace/filename. Changing the namespace moves the page."
+    "other": "Namespace/filename. Changing the namespace moves the page."
   },
   "edit.tags_label": {
     "description": "Label of the tags input in the editor.",
-    "other": "tags:"
+    "other": "Tags:"
   },
   "edit.tags_placeholder": {
     "description": "Placeholder text of the tags input, hinting at the comma-separated format.",
-    "other": "comma separated"
+    "other": "Comma separated"
   },
   "edit.title_field": {
     "description": "Placeholder and accessible name of the page title input in the editor.",
@@ -979,7 +979,7 @@
   },
   "edit.toolbar.attachment": {
     "description": "Visible label of the attachment upload toolbar button.",
-    "other": "attach"
+    "other": "Attach"
   },
   "edit.toolbar.attachment_title": {
     "description": "Tooltip of the attachment upload toolbar button.",
@@ -995,7 +995,7 @@
   },
   "edit.toolbar.code": {
     "description": "Visible label of the inline code toolbar button.",
-    "other": "code"
+    "other": "Code"
   },
   "edit.toolbar.code_title": {
     "description": "Tooltip of the inline code toolbar button.",
@@ -1003,7 +1003,7 @@
   },
   "edit.toolbar.focus": {
     "description": "Visible label of the focus mode toolbar button.",
-    "other": "focus"
+    "other": "Focus"
   },
   "edit.toolbar.focus_title": {
     "description": "Tooltip of the focus mode toolbar button.",
@@ -1019,7 +1019,7 @@
   },
   "edit.toolbar.image": {
     "description": "Visible label of the image toolbar button.",
-    "other": "img"
+    "other": "Image"
   },
   "edit.toolbar.image_title": {
     "description": "Tooltip of the image toolbar button.",
@@ -1039,7 +1039,7 @@
   },
   "edit.toolbar.link": {
     "description": "Visible label of the link toolbar button.",
-    "other": "link"
+    "other": "Link"
   },
   "edit.toolbar.link_title": {
     "description": "Tooltip of the link toolbar button.",
@@ -1047,7 +1047,7 @@
   },
   "edit.toolbar.preview": {
     "description": "Visible label of the preview toggle toolbar button.",
-    "other": "preview"
+    "other": "Preview"
   },
   "edit.toolbar.preview_title": {
     "description": "Tooltip of the preview toggle toolbar button.",
@@ -1055,7 +1055,7 @@
   },
   "edit.toolbar.table": {
     "description": "Visible label of the table toolbar button.",
-    "other": "table"
+    "other": "Table"
   },
   "edit.toolbar.table_title": {
     "description": "Tooltip of the table toolbar button.",
@@ -1063,7 +1063,7 @@
   },
   "edit.toolbar.toc": {
     "description": "Visible label of the table of contents toolbar button.",
-    "other": "toc"
+    "other": "TOC"
   },
   "edit.toolbar.toc_title": {
     "description": "Tooltip of the table of contents toolbar button.",
@@ -1136,7 +1136,7 @@
   },
   "hidden.breadcrumb": {
     "description": "Last breadcrumb crumb on the hidden pages page.",
-    "other": "hidden"
+    "other": "Hidden"
   },
   "hidden.breadcrumb_label": {
     "description": "Accessible label of the breadcrumb navigation on the hidden pages page.",
@@ -1160,11 +1160,11 @@
   },
   "history.back_to_page": {
     "description": "Link back to the page from the history view.",
-    "other": "back to page"
+    "other": "Back to page"
   },
   "history.breadcrumb": {
     "description": "Last breadcrumb crumb on the history page.",
-    "other": "history"
+    "other": "History"
   },
   "history.breadcrumb_label": {
     "description": "Accessible label of the breadcrumb navigation on the history page.",
@@ -1184,7 +1184,7 @@
   },
   "history.revert": {
     "description": "Button that reverts the page to the given revision.",
-    "other": "revert"
+    "other": "Revert"
   },
   "history.revisions": {
     "description": "Count of revisions in the page history, shown under the heading. {{.Count}} is the number of revisions.",
@@ -1209,7 +1209,7 @@
   },
   "history.view": {
     "description": "Link to view an older revision.",
-    "other": "view"
+    "other": "View"
   },
   "js.age.days": {
     "description": "Relative time. Count is a number of days.",
@@ -1249,7 +1249,7 @@
   },
   "js.diff.header": {
     "description": "Heading above a revision diff. A and B are short revision ids.",
-    "other": "diff {{.A}}..{{.B}}"
+    "other": "Diff {{.A}}..{{.B}}"
   },
   "js.diff.selected_one": {
     "description": "History diff status with one revision selected. Hash is a short revision id.",
@@ -1261,15 +1261,15 @@
   },
   "js.editor.all": {
     "description": "Find panel button: select every match.",
-    "other": "all"
+    "other": "All"
   },
   "js.editor.attach": {
     "description": "Editor toolbar attach button label.",
-    "other": "attach"
+    "other": "Attach"
   },
   "js.editor.by_word": {
     "description": "Find panel checkbox: match whole words only.",
-    "other": "by word"
+    "other": "By word"
   },
   "js.editor.chars": {
     "description": "Editor status character count.",
@@ -1278,7 +1278,7 @@
   },
   "js.editor.close": {
     "description": "Accessible label of the button that closes the editor's find panel.",
-    "other": "close"
+    "other": "Close"
   },
   "js.editor.completions": {
     "description": "Accessible label of the editor's autocomplete list.",
@@ -1310,7 +1310,7 @@
   },
   "js.editor.folded_code": {
     "description": "Accessible label of the placeholder shown for folded text in the editor.",
-    "other": "folded code"
+    "other": "Folded code"
   },
   "js.editor.folded_lines": {
     "description": "Screen reader notice after folding: 'Folded lines 3 to 9'.",
@@ -1318,7 +1318,7 @@
   },
   "js.editor.go": {
     "description": "Button in the editor's go-to-line panel.",
-    "other": "go"
+    "other": "Go"
   },
   "js.editor.go_to_line": {
     "description": "Label of the editor's go-to-line panel (Ctrl+Alt+G).",
@@ -1326,11 +1326,11 @@
   },
   "js.editor.match_case": {
     "description": "Find panel checkbox: case-sensitive search.",
-    "other": "match case"
+    "other": "Match case"
   },
   "js.editor.next": {
     "description": "Find panel button: go to the next match.",
-    "other": "next"
+    "other": "Next"
   },
   "js.editor.offline": {
     "description": "Editor status when saving while offline.",
@@ -1342,19 +1342,19 @@
   },
   "js.editor.previous": {
     "description": "Find panel button: go to the previous match.",
-    "other": "previous"
+    "other": "Previous"
   },
   "js.editor.regexp": {
     "description": "Find panel checkbox: treat the search as a regular expression.",
-    "other": "regexp"
+    "other": "Regexp"
   },
   "js.editor.replace": {
     "description": "Find panel button: replace the current match.",
-    "other": "replace"
+    "other": "Replace"
   },
   "js.editor.replace_all": {
     "description": "Find panel button: replace every match.",
-    "other": "replace all"
+    "other": "Replace all"
   },
   "js.editor.replace_field": {
     "description": "Placeholder of the replacement field in the editor's find panel.",
@@ -1382,7 +1382,7 @@
   },
   "js.editor.unfold": {
     "description": "Tooltip of the placeholder shown for folded text in the editor.",
-    "other": "unfold"
+    "other": "Unfold"
   },
   "js.editor.unfold_line": {
     "description": "Tooltip of the editor gutter marker that unfolds a section.",
@@ -1523,7 +1523,7 @@
   },
   "js.preview_card.edited": {
     "description": "Page preview card footer. Age is how long ago the page was edited.",
-    "other": "edited {{.Age}}"
+    "other": "Edited {{.Age}}"
   },
   "js.reading_summary": {
     "description": "Reading statistics under a page title. Words is the word count and Minutes the reading time.",
@@ -1660,11 +1660,11 @@
   },
   "namespace_edit.custom_bots_label": {
     "description": "Label of the custom bots input.",
-    "other": "custom bots"
+    "other": "Custom bots"
   },
   "namespace_edit.custom_bots_placeholder": {
     "description": "Placeholder of the custom bots input.",
-    "other": "comma-separated bot names"
+    "other": "Comma-separated bot names"
   },
   "namespace_edit.date_examples": {
     "description": "Sentence after the new page template note, showing today's date format. {{.Date}} is an example date.",
@@ -1681,27 +1681,27 @@
   },
   "namespace_edit.description_label": {
     "description": "Label of the namespace description textarea.",
-    "other": "description"
+    "other": "Description"
   },
   "namespace_edit.description_placeholder": {
     "description": "Placeholder of the namespace description textarea.",
-    "other": "optional brief summary for namespace listings"
+    "other": "Optional brief summary for namespace listings"
   },
   "namespace_edit.export_base_url_label": {
     "description": "Label of the export base URL input.",
-    "other": "export base URL"
+    "other": "Export base URL"
   },
   "namespace_edit.heading_edit": {
     "description": "Page heading when editing an existing namespace. {{.Name}} is the namespace name.",
-    "other": "edit {{.Name}}"
+    "other": "Edit {{.Name}}"
   },
   "namespace_edit.heading_new": {
     "description": "Page heading when creating a new namespace.",
-    "other": "new namespace"
+    "other": "New namespace"
   },
   "namespace_edit.image_label": {
     "description": "Label of the link preview image select in the static site settings.",
-    "other": "link preview image"
+    "other": "Link preview image"
   },
   "namespace_edit.image_missing": {
     "description": "Warning when the configured link preview image no longer exists. {{.Ref}} is its page/filename.",
@@ -1713,7 +1713,7 @@
   },
   "namespace_edit.image_none": {
     "description": "Option of the link preview image select that sets no default image.",
-    "other": "none"
+    "other": "None"
   },
   "namespace_edit.image_note": {
     "description": "Note below the link preview image select.",
@@ -1721,31 +1721,31 @@
   },
   "namespace_edit.image_preview_alt": {
     "description": "Alt text of the thumbnail of the chosen link preview image.",
-    "other": "chosen link preview image"
+    "other": "Chosen link preview image"
   },
   "namespace_edit.index_label": {
     "description": "Label of the index page input.",
-    "other": "index page"
+    "other": "Index page"
   },
   "namespace_edit.index_placeholder": {
     "description": "Placeholder of the index page input. {{.Name}} is the namespace name, or 'ns' when the namespace is new.",
-    "other": "optional: page name shown at /{{.Name}}/ instead of the page list"
+    "other": "Optional: page name shown at /{{.Name}}/ instead of the page list"
   },
   "namespace_edit.legend_general": {
     "description": "Legend of the general settings section of the namespace form.",
-    "other": "general"
+    "other": "General"
   },
   "namespace_edit.legend_published": {
     "description": "Legend of the published view settings section.",
-    "other": "published view"
+    "other": "Published view"
   },
   "namespace_edit.legend_static_site": {
     "description": "Legend of the static site settings section.",
-    "other": "static site"
+    "other": "Static site"
   },
   "namespace_edit.legend_widgets": {
     "description": "Legend of the widgets settings section.",
-    "other": "widgets"
+    "other": "Widgets"
   },
   "namespace_edit.link_add": {
     "description": "Button that adds a new external link row.",
@@ -1781,19 +1781,19 @@
   },
   "namespace_edit.links_label": {
     "description": "Label of the external links display mode select.",
-    "other": "external links"
+    "other": "External links"
   },
   "namespace_edit.links_sidebar_icons": {
     "description": "Option of the external links display mode select: links shown as icons in the sidebar.",
-    "other": "sidebar shows icons"
+    "other": "Sidebar shows icons"
   },
   "namespace_edit.links_sidebar_text": {
     "description": "Option of the external links display mode select: links shown as text in the sidebar.",
-    "other": "sidebar shows text"
+    "other": "Sidebar shows text"
   },
   "namespace_edit.name_label": {
     "description": "Label of the namespace name input.",
-    "other": "name"
+    "other": "Name"
   },
   "namespace_edit.name_placeholder": {
     "description": "Placeholder of the namespace name input, an example value.",
@@ -1801,11 +1801,11 @@
   },
   "namespace_edit.palette_default": {
     "description": "First option of the palette select, meaning the skin's default palette.",
-    "other": "skin default"
+    "other": "Skin default"
   },
   "namespace_edit.palette_label": {
     "description": "Label of the palette select.",
-    "other": "palette"
+    "other": "Palette"
   },
   "namespace_edit.preview.code": {
     "description": "Sample inline code in the preview.",
@@ -1837,7 +1837,7 @@
   },
   "namespace_edit.preview.on_this_page": {
     "description": "Sample table-of-contents label in the preview.",
-    "other": "on this page"
+    "other": "On this page"
   },
   "namespace_edit.preview.page_one": {
     "description": "Sample page in the preview page tree.",
@@ -1865,7 +1865,7 @@
   },
   "namespace_edit.preview.tree": {
     "description": "Sample sidebar heading in the published-page preview.",
-    "other": "tree"
+    "other": "Tree"
   },
   "namespace_edit.preview_frame_title": {
     "description": "Accessible title of the published view preview iframe.",
@@ -1873,7 +1873,7 @@
   },
   "namespace_edit.preview_label": {
     "description": "Label above the published view preview frame.",
-    "other": "preview"
+    "other": "Preview"
   },
   "namespace_edit.preview_note": {
     "description": "Note under the static site preview button: save first, previews expire.",
@@ -1885,7 +1885,7 @@
   },
   "namespace_edit.public_checkbox": {
     "description": "Checkbox label allowing anonymous access to the namespace.",
-    "other": "allow anonymous access"
+    "other": "Allow anonymous access"
   },
   "namespace_edit.quick_create_checkbox": {
     "description": "Checkbox label enabling Ctrl+J quick-create in this namespace.",
@@ -1893,7 +1893,7 @@
   },
   "namespace_edit.quick_create_label": {
     "description": "Label of the quick-create setting row.",
-    "other": "quick-create"
+    "other": "Quick-create"
   },
   "namespace_edit.reset_button": {
     "description": "Button that resets the namespace settings to their defaults.",
@@ -1905,51 +1905,51 @@
   },
   "namespace_edit.search_bots_label": {
     "description": "Label of the search bots checkbox group.",
-    "other": "search bots"
+    "other": "Search bots"
   },
   "namespace_edit.sitemap_checkbox": {
     "description": "Checkbox label to generate sitemap.xml in static exports.",
-    "other": "generate sitemap.xml"
+    "other": "Generate sitemap.xml"
   },
   "namespace_edit.sitemap_label": {
     "description": "Label of the sitemap setting row.",
-    "other": "sitemap"
+    "other": "Sitemap"
   },
   "namespace_edit.skin_default": {
     "description": "First option of the skin select, meaning the default skin.",
-    "other": "default"
+    "other": "Default"
   },
   "namespace_edit.skin_label": {
     "description": "Label of the skin select.",
-    "other": "skin"
+    "other": "Skin"
   },
   "namespace_edit.slug_custom_label": {
     "description": "Label of the custom slug pattern input.",
-    "other": "custom pattern"
+    "other": "Custom pattern"
   },
   "namespace_edit.slug_preset.daily": {
     "description": "Option in the quick-create page naming picker; an example page name follows it.",
-    "other": "one page per day"
+    "other": "One page per day"
   },
   "namespace_edit.slug_preset.daily-per-user": {
     "description": "Option in the quick-create page naming picker; an example page name follows it.",
-    "other": "one page per day, per user"
+    "other": "One page per day, per user"
   },
   "namespace_edit.slug_preset.monthly": {
     "description": "Option in the quick-create page naming picker; an example page name follows it.",
-    "other": "one page per month"
+    "other": "One page per month"
   },
   "namespace_edit.slug_preset.timestamped": {
     "description": "Option in the quick-create page naming picker; an example page name follows it.",
-    "other": "one page per keystroke, date and time"
+    "other": "One page per keystroke, date and time"
   },
   "namespace_edit.slug_preset_custom": {
     "description": "Option in the slug preset select that enables a custom pattern.",
-    "other": "custom pattern…"
+    "other": "Custom pattern…"
   },
   "namespace_edit.slug_preset_label": {
     "description": "Label of the slug preset select.",
-    "other": "slug preset"
+    "other": "Slug preset"
   },
   "namespace_edit.static_site_note": {
     "description": "Note at the top of the static site settings. {{.Published}} is a link worded by namespace_edit.static_site_note_link.",
@@ -1961,7 +1961,7 @@
   },
   "namespace_edit.template_label": {
     "description": "Label of the template page input.",
-    "other": "template page"
+    "other": "Template page"
   },
   "namespace_edit.template_link": {
     "description": "Link text inside namespace_edit.template_note.",
@@ -1977,15 +1977,15 @@
   },
   "namespace_edit.title_label": {
     "description": "Label of the site title input.",
-    "other": "site title"
+    "other": "Site title"
   },
   "namespace_edit.title_placeholder": {
     "description": "Placeholder of the site title input. {{.Name}} is the default title, either the namespace name or the text from namespace_edit.title_placeholder_default.",
-    "other": "optional: used in public pages and static exports; defaults to {{.Name}}"
+    "other": "Optional: used in public pages and static exports; defaults to {{.Name}}"
   },
   "namespace_edit.title_placeholder_default": {
     "description": "Fills {{.Name}} in the site title placeholder when the namespace is new.",
-    "other": "the namespace name"
+    "other": "The namespace name"
   },
   "namespace_edit.tree_editor_label": {
     "description": "Accessible name of the drag-to-reorder tree editor.",
@@ -1993,15 +1993,15 @@
   },
   "namespace_edit.tree_label": {
     "description": "Label of the tree order input.",
-    "other": "tree order"
+    "other": "Tree order"
   },
   "namespace_edit.tree_placeholder": {
     "description": "Placeholder of the tree order input.",
-    "other": "optional: pages or folders, comma-separated"
+    "other": "Optional: pages or folders, comma-separated"
   },
   "namespace_edit.visibility_label": {
     "description": "Label of the visibility setting row in the published view section.",
-    "other": "visibility"
+    "other": "Visibility"
   },
   "namespace_edit.widget_chip_label": {
     "description": "Accessible name of a widget chip. {{.Widget}} is the widget id and {{.Description}} is its description.",
@@ -2009,11 +2009,11 @@
   },
   "namespace_edit.widget_order_label": {
     "description": "Label of the widget order input.",
-    "other": "widget order"
+    "other": "Widget order"
   },
   "namespace_edit.widget_order_placeholder": {
     "description": "Placeholder of the widget order input, meaning the built-in widgets.",
-    "other": "built-in widgets"
+    "other": "Built-in widgets"
   },
   "namespace_edit.widget_picker_label": {
     "description": "Accessible name of the widget chip picker.",
@@ -2398,7 +2398,7 @@
   },
   "page.history_link": {
     "description": "Breadcrumb link text pointing to the page history.",
-    "other": "history"
+    "other": "History"
   },
   "page.js_required_revert": {
     "description": "Shown in a noscript block when JavaScript is off, so the revert button cannot work.",
@@ -2443,7 +2443,7 @@
   },
   "search.breadcrumb": {
     "description": "Last breadcrumb crumb on the search page.",
-    "other": "search"
+    "other": "Search"
   },
   "search.breadcrumb_label": {
     "description": "Accessible label of the breadcrumb navigation on the search page.",
@@ -2472,7 +2472,7 @@
   },
   "search.query_placeholder": {
     "description": "Placeholder text of the search input.",
-    "other": "search"
+    "other": "Search"
   },
   "settings.access_tokens.legend": {
     "description": "Legend of the fieldset for the access tokens panel.",
@@ -2560,23 +2560,23 @@
   },
   "settings.skin.note.bare": {
     "description": "Short description under the bare skin's name in the skin picker. The skin name itself is not translated.",
-    "other": "the default: plain sans, wide margins, no borders or markers"
+    "other": "The default: plain sans, wide margins, no borders or markers"
   },
   "settings.skin.note.journal": {
     "description": "Short description under the journal skin's name in the skin picker. The skin name itself is not translated.",
-    "other": "writing first: serif, wide measure, no chrome"
+    "other": "Writing first: serif, wide measure, no chrome"
   },
   "settings.skin.note.newsprint": {
     "description": "Short description under the newsprint skin's name in the skin picker. The skin name itself is not translated.",
-    "other": "broadsheet: masthead, serif, dense columns, ink on paper"
+    "other": "Broadsheet: masthead, serif, dense columns, ink on paper"
   },
   "settings.skin.note.phosphor": {
     "description": "Short description under the phosphor skin's name in the skin picker. The skin name itself is not translated.",
-    "other": "terminal green, monospace, # markers"
+    "other": "Terminal green, monospace, # markers"
   },
   "settings.skin.note.soft": {
     "description": "Short description under the soft skin's name in the skin picker. The skin name itself is not translated.",
-    "other": "rounded and low-contrast: warm sans, roomy leading, filled panels"
+    "other": "Rounded and low-contrast: warm sans, roomy leading, filled panels"
   },
   "settings.title.access_tokens": {
     "description": "Page heading of the access tokens settings panel, shown when that panel is open.",
@@ -2600,7 +2600,7 @@
   },
   "settings.token_expiry.never": {
     "description": "Option in the token expiry select for a token that never expires.",
-    "other": "never"
+    "other": "Never"
   },
   "settings.token_expiry.one_day": {
     "description": "Option in the token expiry select for a one-day lifetime.",
@@ -2632,11 +2632,11 @@
   },
   "settings.tokens.created": {
     "description": "Metadata on an existing token row giving its creation date. {{.Created}} is the formatted date.",
-    "other": "created {{.Created}}"
+    "other": "Created {{.Created}}"
   },
   "settings.tokens.expires": {
     "description": "Metadata on an existing token row giving its expiry. {{.Expires}} is the formatted expiry date or 'never'.",
-    "other": "expires {{.Expires}}"
+    "other": "Expires {{.Expires}}"
   },
   "settings.tokens.label_placeholder": {
     "description": "Placeholder example for the new token name input.",
@@ -2664,7 +2664,7 @@
   },
   "starting.reloads": {
     "description": "Second line on the starting page saying the page reloads when ready.",
-    "other": "this page reloads when ready."
+    "other": "This page reloads when ready."
   },
   "starting.status": {
     "description": "Status line on the starting page, shown while HoldMyDocs starts.",
@@ -2676,7 +2676,7 @@
   },
   "tags.breadcrumb": {
     "description": "Breadcrumb crumb for the tags pages.",
-    "other": "tags"
+    "other": "Tags"
   },
   "tags.breadcrumb_label": {
     "description": "Accessible label of the breadcrumb navigation on the tags pages.",
@@ -2935,19 +2935,19 @@
   },
   "web.settings.namespace_section.general": {
     "description": "Namespace editor subpage link for the general section.",
-    "other": "general"
+    "other": "General"
   },
   "web.settings.namespace_section.published": {
     "description": "Namespace editor subpage link for the published view section.",
-    "other": "published view"
+    "other": "Published view"
   },
   "web.settings.namespace_section.static_site": {
     "description": "Namespace editor subpage link for the static site section.",
-    "other": "static site"
+    "other": "Static site"
   },
   "web.settings.namespace_section.widgets": {
     "description": "Namespace editor subpage link for the widgets section.",
-    "other": "widgets"
+    "other": "Widgets"
   },
   "web.settings.namespace_title": {
     "description": "Page title of the editor for an existing namespace. {{.Name}} is the namespace name.",
